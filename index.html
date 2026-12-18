@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111321">
+  <meta name="description" content="Um convite muito importante: bora jogar comigo seu viadinho?">
+  <title>Convite para jogar!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      color: #f5f5ff;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(111, 82, 205, .24), transparent 32%),
+        radial-gradient(circle at 85% 80%, rgba(52, 160, 140, .16), transparent 30%),
+        #111321;
+    }
+
+    .card {
+      width: min(100%, 620px);
+      padding: clamp(28px, 6vw, 54px);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, .10);
+      border-radius: 28px;
+      background: rgba(27, 30, 49, .88);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .38);
+      backdrop-filter: blur(12px);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 22px;
+      padding: 8px 13px;
+      border: 1px solid rgba(151, 132, 255, .28);
+      border-radius: 999px;
+      color: #c8bdff;
+      background: rgba(119, 95, 220, .12);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .game-icon {
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      width: 76px;
+      height: 76px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #34345d, #24283e);
+      font-size: 2.3rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    .subtitle {
+      margin: 16px 0 0;
+      color: #b9bdd0;
+      font-size: clamp(1rem, 3vw, 1.12rem);
+      line-height: 1.6;
+    }
+
+    .arena {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      margin: 28px auto 0;
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 20px;
+      background: rgba(9, 12, 25, .34);
+      overflow: hidden;
+    }
+
+    button {
+      position: absolute;
+      min-height: 48px;
+      border: 0;
+      border-radius: 13px;
+      padding: 0 19px;
+      font: inherit;
+      font-size: .96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .16s ease, filter .16s ease, left .12s ease, top .12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    #yesButton {
+      top: 55px;
+      left: calc(50% - 172px);
+      color: #10251d;
+      background: linear-gradient(135deg, #8be2b4, #58c995);
+      box-shadow: 0 9px 24px rgba(76, 205, 145, .20);
+    }
+
+    #yesButton:hover {
+      transform: translateY(-2px);
+    }
+
+    #noButton {
+      top: 55px;
+      left: calc(50% + 35px);
+      color: #fff;
+      background: linear-gradient(135deg, #e77b88, #cd596d);
+      box-shadow: 0 9px 24px rgba(220, 91, 111, .18);
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      color: #858ba5;
+      font-size: .83rem;
+    }
+
+    .success {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border: 1px solid rgba(105, 218, 157, .25);
+      border-radius: 16px;
+      color: #baf3d2;
+      background: rgba(67, 169, 117, .12);
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .success[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      .card {
+        border-radius: 22px;
+      }
+
+      .arena {
+        height: 170px;
+      }
+
+      #yesButton {
+        top: 22px;
+        left: calc(50% - 132px);
+        width: 264px;
+      }
+
+      #noButton {
+        top: 98px;
+        left: calc(50% - 49px);
+        width: 98px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 id="title">Bora jogar viado?</h1>
+    <p class="subtitle" id="subtitle">Cadê meu duo?<br>To precisando de alguém para me afundar.</p>
+
+    <section class="arena" id="arena" aria-label="Escolha uma resposta">
+      <button id="yesButton" type="button">BORA LÁ</button>
+      <button id="noButton" type="button">To dando a bunda</button>
+    </section>
+
+    <p class="hint" id="hint">Se não responder é gay</p>
+    <div class="success" id="successMessage" role="status" hidden>
+      FECHOU! Convite aceito. Te espero no jogo!
+    </div>
+  </main>
+
+  <script>
+    const arena = document.getElementById('arena');
+    const yesButton = document.getElementById('yesButton');
+    const noButton = document.getElementById('noButton');
+    const title = document.getElementById('title');
+    const subtitle = document.getElementById('subtitle');
+    const hint = document.getElementById('hint');
+    const successMessage = document.getElementById('successMessage');
+
+    function moveNoButton() {
+      const maxX = Math.max(8, arena.clientWidth - noButton.offsetWidth - 8);
+      const maxY = Math.max(8, arena.clientHeight - noButton.offsetHeight - 8);
+
+      let newX = 8;
+      let newY = 8;
+      const pointerX = noButton.dataset.pointerX;
+      const pointerY = noButton.dataset.pointerY;
+
+      // Tenta escolher uma posição distante do ponteiro, quando disponível.
+      for (let attempt = 0; attempt < 25; attempt++) {
+        newX = 8 + Math.random() * (maxX - 8);
+        newY = 8 + Math.random() * (maxY - 8);
+
+        if (pointerX === undefined || pointerY === undefined) break;
+
+        const buttonCenterX = newX + noButton.offsetWidth / 2;
+        const buttonCenterY = newY + noButton.offsetHeight / 2;
+        const distance = Math.hypot(buttonCenterX - Number(pointerX), buttonCenterY - Number(pointerY));
+
+        if (distance > 115) break;
+      }
+
+      noButton.style.left = `${newX}px`;
+      noButton.style.top = `${newY}px`;
+    }
+
+    arena.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+
+      const arenaRect = arena.getBoundingClientRect();
+      const mouseX = event.clientX - arenaRect.left;
+      const mouseY = event.clientY - arenaRect.top;
+      const buttonX = noButton.offsetLeft;
+      const buttonY = noButton.offsetTop;
+      const buttonCenterX = buttonX + noButton.offsetWidth / 2;
+      const buttonCenterY = buttonY + noButton.offsetHeight / 2;
+
+      noButton.dataset.pointerX = mouseX;
+      noButton.dataset.pointerY = mouseY;
+
+      const distance = Math.hypot(mouseX - buttonCenterX, mouseY - buttonCenterY);
+      if (distance < 95) moveNoButton();
+    });
+
+    // Em telas sensíveis ao toque, o botão também escapa quando tentam tocá-lo.
+    noButton.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') {
+        event.preventDefault();
+        moveNoButton();
+      }
+    });
+
+    yesButton.addEventListener('click', () => {
+      title.textContent = 'BORA';
+      subtitle.textContent = 'Deixa que o pai te carrega newba';
+      hint.hidden = true;
+      noButton.hidden = true;
+      yesButton.hidden = true;
+      successMessage.hidden = false;
+    });
+  </script>
+</body>
+</html>
